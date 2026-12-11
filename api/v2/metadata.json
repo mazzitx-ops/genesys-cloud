@@ -1,0 +1,204 @@
+{
+  "source": {
+    "url": "https://api.mypurecloud.com/api/v2/docs/swagger",
+    "resolvedUrl": "https://s3.dualstack.us-east-1.amazonaws.com/inin-prod-api/us-east-1/public-api-v2/swagger-schema/publicapi-v2-latest.json",
+    "apiExplorerUrl": "https://developer.genesys.cloud/devapps/api-explorer",
+    "etag": "69bed91e5e42dc6f013b01ec3991598c",
+    "lastModified": "Tue, 08 Dec 2026 04:14:10 GMT",
+    "sha256": "6e05c58f10a55cb6c29dc227db406415ca974dd29394a9065e5cf22f3b277f1e",
+    "sizeBytes": 24096828
+  },
+  "spec": {
+    "swagger": "2.0",
+    "info": {
+      "description": "With the PureCloud Platform API, you can control all aspects of your PureCloud environment. With the APIs you can access the system configuration, manage conversations and more.",
+      "version": "v2",
+      "title": "PureCloud Platform API",
+      "termsOfService": "https://help.genesys.cloud/articles/terms-and-conditions/",
+      "contact": {
+        "name": "PureCloud Developer Evangelists",
+        "url": "https://developer.genesys.cloud/",
+        "email": "DeveloperEvangelists@genesys.com"
+      },
+      "license": {
+        "name": "UNLICENSED",
+        "url": "https://help.genesys.cloud/articles/terms-and-conditions/"
+      }
+    },
+    "host": "api.mypurecloud.com",
+    "basePath": null,
+    "schemes": [
+      "https"
+    ],
+    "consumes": [
+      "application/json"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "externalDocs": {
+      "description": "PureCloud API Documentation",
+      "url": "https://developer.genesys.cloud/"
+    },
+    "securityDefinitions": {
+      "PureCloud OAuth": {
+        "type": "oauth2",
+        "authorizationUrl": "https://login.mypurecloud.com/authorize",
+        "flow": "implicit",
+        "scopes": {
+          "all": "All the scopes"
+        }
+      },
+      "Guest Chat JWT": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header"
+      }
+    },
+    "defaultResponses": {
+      "400": {
+        "description": "The request could not be understood by the server due to malformed syntax.",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "401": {
+        "description": "No authentication bearer token specified in authorization header.",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "403": {
+        "description": "You are not authorized to perform the requested action.",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "404": {
+        "description": "The requested resource was not found.",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "408": {
+        "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "409": {
+        "description": "The request conflicts with the current state of the target resource.",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "413": {
+        "description": "The request is over the size limit. Maximum bytes: %s",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "415": {
+        "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "429": {
+        "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "500": {
+        "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "503": {
+        "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      },
+      "504": {
+        "description": "The request timed out.",
+        "schema": {
+          "$ref": "#/definitions/ErrorBody"
+        }
+      }
+    }
+  },
+  "stats": {
+    "categories": 87,
+    "unusedDeclaredTags": 11,
+    "paths": 2298,
+    "operations": 3369,
+    "deprecatedOperations": 121,
+    "multiTagOperations": 158,
+    "definitions": 5287,
+    "referencedDefinitions": 5130,
+    "unreferencedDefinitions": 157,
+    "oauthScopes": 133,
+    "permissions": 1531
+  },
+  "unusedDeclaredTags": [
+    {
+      "name": "Callbacks",
+      "description": ""
+    },
+    {
+      "name": "Calls",
+      "description": ""
+    },
+    {
+      "name": "Compliance",
+      "description": ""
+    },
+    {
+      "name": "Configuration",
+      "description": "",
+      "externalDocs": {
+        "description": "Configuration Documentation",
+        "url": "https://developer.genesys.cloud/devapps/api-explorer"
+      }
+    },
+    {
+      "name": "Directory Proxy",
+      "description": "Search, Suggest, and people"
+    },
+    {
+      "name": "Gatehouse",
+      "description": "Managing internal development organizations."
+    },
+    {
+      "name": "Licensing",
+      "description": ""
+    },
+    {
+      "name": "Socialize",
+      "description": "Gets, sets and updates entity data for the Socialize service"
+    },
+    {
+      "name": "Videos",
+      "description": ""
+    },
+    {
+      "name": "WebChat",
+      "description": "WebChat deployments",
+      "externalDocs": {
+        "description": "WebChat Deployment Documentation",
+        "url": "https://developer.genesys.cloud/commdigital/digital/webchat/webchat-apis"
+      }
+    },
+    {
+      "name": "Widgets",
+      "description": "Widget deployments",
+      "externalDocs": {
+        "description": "Widget Deployment Documentation",
+        "url": "https://developer.genesys.cloud/commdigital/digital/webchat/widgets-apis"
+      }
+    }
+  ]
+}

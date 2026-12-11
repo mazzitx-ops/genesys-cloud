@@ -1,0 +1,3000 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "With the PureCloud Platform API, you can control all aspects of your PureCloud environment. With the APIs you can access the system configuration, manage conversations and more.",
+    "version": "v2",
+    "title": "PureCloud Platform API",
+    "termsOfService": "https://help.genesys.cloud/articles/terms-and-conditions/",
+    "contact": {
+      "name": "PureCloud Developer Evangelists",
+      "url": "https://developer.genesys.cloud/",
+      "email": "DeveloperEvangelists@genesys.com"
+    },
+    "license": {
+      "name": "UNLICENSED",
+      "url": "https://help.genesys.cloud/articles/terms-and-conditions/"
+    }
+  },
+  "host": "api.mypurecloud.com",
+  "tags": [
+    {
+      "name": "Virtual Agents",
+      "description": ""
+    }
+  ],
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "PureCloud OAuth": {
+      "type": "oauth2",
+      "authorizationUrl": "https://login.mypurecloud.com/authorize",
+      "flow": "implicit",
+      "scopes": {
+        "all": "All the scopes"
+      }
+    }
+  },
+  "paths": {
+    "/api/v2/agentic/virtualagents": {
+      "get": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Get all virtual agents.",
+        "description": "",
+        "operationId": "getAgenticVirtualagents",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Filter by matching name - case insensitive.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "nameContains",
+            "in": "query",
+            "description": "Filter by name contains - case insensitive.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Filter by status.",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Published"
+            ]
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "Sort by. Default value dateModified.",
+            "required": false,
+            "type": "string",
+            "default": "dateModified",
+            "enum": [
+              "dateModified",
+              "name",
+              "status"
+            ]
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "description": "Sort Order. Default value desc.",
+            "required": false,
+            "type": "string",
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "description": "Page number.",
+            "required": false,
+            "type": "integer",
+            "default": 1,
+            "format": "int32"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Page size. The maximum page size is 100.",
+            "required": false,
+            "type": "integer",
+            "default": 25,
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentEntityListing"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents",
+              "agentic-virtualagents:readonly"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgent:view"
+          ]
+        },
+        "x-purecloud-method-name": "getAgenticVirtualagents"
+      },
+      "post": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Create a virtual agent.",
+        "description": "",
+        "operationId": "postAgenticVirtualagents",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateAgenticVirtualAgent"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgent"
+            }
+          },
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgent"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "client.failed.request": "The client did not produce a request with valid end of stream signaling. This can be caused by poor network connection and/or client behavior.",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgent:add"
+          ]
+        },
+        "x-purecloud-method-name": "postAgenticVirtualagents"
+      }
+    },
+    "/api/v2/agentic/virtualagents/{virtualAgentId}": {
+      "get": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Get virtual agent.",
+        "description": "",
+        "operationId": "getAgenticVirtualagent",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "virtualAgentId",
+            "in": "path",
+            "description": "Virtual Agent ID",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgent"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents",
+              "agentic-virtualagents:readonly"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgent:view"
+          ]
+        },
+        "x-purecloud-method-name": "getAgenticVirtualagent"
+      },
+      "patch": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Update a virtual agent.",
+        "description": "",
+        "operationId": "patchAgenticVirtualagent",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "virtualAgentId",
+            "in": "path",
+            "description": "Virtual Agent ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateAgenticVirtualAgent"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgent"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "client.failed.request": "The client did not produce a request with valid end of stream signaling. This can be caused by poor network connection and/or client behavior.",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource.",
+              "conflict": "Virtual agent with that name already exists."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgent:edit"
+          ]
+        },
+        "x-purecloud-method-name": "patchAgenticVirtualagent"
+      }
+    },
+    "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs": {
+      "delete": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Start the deletion of a virtualAgent.",
+        "description": "",
+        "operationId": "deleteAgenticVirtualagentJobs",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "virtualAgentId",
+            "in": "path",
+            "description": "Virtual Agent ID",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentJob"
+            }
+          },
+          "202": {
+            "description": "Delete virtualAgent job started.",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentJob"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgentJob:add"
+          ]
+        },
+        "x-purecloud-method-name": "deleteAgenticVirtualagentJobs"
+      }
+    },
+    "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs/{jobId}": {
+      "get": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Get a virtualAgent job.",
+        "description": "",
+        "operationId": "getAgenticVirtualagentJob",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "virtualAgentId",
+            "in": "path",
+            "description": "Virtual Agent ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "jobId",
+            "in": "path",
+            "description": "jobId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentJob"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents",
+              "agentic-virtualagents:readonly"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgentJob:view"
+          ]
+        },
+        "x-purecloud-method-name": "getAgenticVirtualagentJob"
+      }
+    },
+    "/api/v2/agentic/virtualagents/{virtualAgentId}/versions": {
+      "post": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Create a virtual agent version.",
+        "description": "When validateOnly is true, the request is validated without creating a version.",
+        "operationId": "postAgenticVirtualagentVersions",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "virtualAgentId",
+            "in": "path",
+            "description": "Virtual Agent ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateAgenticVirtualAgentVersion"
+            }
+          },
+          {
+            "name": "validateOnly",
+            "in": "query",
+            "description": "Validate the request without creating the version.",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentVersion"
+            }
+          },
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentVersion"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "client.failed.request": "The client did not produce a request with valid end of stream signaling. This can be caused by poor network connection and/or client behavior.",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.implemented": "The request uses a semantic repetition-check configuration (comparisonMethod 'Semantic', or similarity 'VeryLoose', 'Loose', or 'Strict') that is not enabled for this organization."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgentVersion:add"
+          ]
+        },
+        "x-purecloud-method-name": "postAgenticVirtualagentVersions"
+      }
+    },
+    "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}": {
+      "get": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Get a virtual agent version.",
+        "description": "",
+        "operationId": "getAgenticVirtualagentVersion",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "virtualAgentId",
+            "in": "path",
+            "description": "Virtual Agent ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "description": "Version ID",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentVersion"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents",
+              "agentic-virtualagents:readonly"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgentVersion:view"
+          ]
+        },
+        "x-purecloud-method-name": "getAgenticVirtualagentVersion"
+      },
+      "patch": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Update a virtual agent version.",
+        "description": "When validateOnly is true, the update is validated without saving the version.",
+        "operationId": "patchAgenticVirtualagentVersion",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "virtualAgentId",
+            "in": "path",
+            "description": "Virtual Agent ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "description": "Version ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateAgenticVirtualAgentVersion"
+            }
+          },
+          {
+            "name": "validateOnly",
+            "in": "query",
+            "description": "Validate the update without saving the version.",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentVersion"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "client.failed.request": "The client did not produce a request with valid end of stream signaling. This can be caused by poor network connection and/or client behavior.",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.implemented": "The request uses a semantic repetition-check configuration (comparisonMethod 'Semantic', or similarity 'VeryLoose', 'Loose', or 'Strict') that is not enabled for this organization."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgentVersion:edit"
+          ]
+        },
+        "x-purecloud-method-name": "patchAgenticVirtualagentVersion"
+      }
+    },
+    "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs": {
+      "post": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Start the publishing of a virtual agent version.",
+        "description": "",
+        "operationId": "postAgenticVirtualagentVersionJobs",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "virtualAgentId",
+            "in": "path",
+            "description": "Virtual Agent ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "description": "Version ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentVersionPublishJobRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentVersionPublishJob"
+            }
+          },
+          "202": {
+            "description": "Publish virtual agent version job started.",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentVersionPublishJob"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "client.failed.request": "The client did not produce a request with valid end of stream signaling. This can be caused by poor network connection and/or client behavior.",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgentVersionJob:add"
+          ]
+        },
+        "x-purecloud-method-name": "postAgenticVirtualagentVersionJobs"
+      }
+    },
+    "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId}": {
+      "get": {
+        "tags": [
+          "AI Studio",
+          "Virtual Agents"
+        ],
+        "summary": "Get the status of the publishing job for this virtual agent version.",
+        "description": "",
+        "operationId": "getAgenticVirtualagentVersionJob",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "virtualAgentId",
+            "in": "path",
+            "description": "Virtual Agent ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "description": "Version ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "jobId",
+            "in": "path",
+            "description": "jobId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/AgenticVirtualAgentVersionJob"
+            }
+          },
+          "400": {
+            "description": "The request could not be understood by the server due to malformed syntax.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "bad.request": "The request could not be understood by the server due to malformed syntax.",
+              "response.entity.too.large": "The response is over the size limit. Reduce pageSize or expand list to reduce response size if applicable",
+              "invalid.date": "Dates must be specified as ISO-8601 strings. For example: yyyy-MM-ddTHH:mm:ss.SSSZ",
+              "invalid.query.param.value": "Value [%s] is not valid for parameter [%s]. Allowable values are: %s",
+              "invalid.property": "Value [%s] is not a valid property for object [%s]",
+              "constraint.validation": "%s",
+              "invalid.value": "Value [%s] is not valid for field type [%s]. Allowable values are: %s"
+            }
+          },
+          "401": {
+            "description": "No authentication bearer token specified in authorization header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.required": "No authentication bearer token specified in authorization header.",
+              "ip.not.authorized": "Requests originating from this IP address are not authorized: [%s]",
+              "bad.credentials": "Invalid login credentials."
+            }
+          },
+          "403": {
+            "description": "You are not authorized to perform the requested action.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "missing.division.permission": "Unable to perform the requested action. You are missing the following permission '%s' in the provided division(s).",
+              "app.not.authorized.for.scope": "App not authorized to use scope %s",
+              "missing.permissions": "Unable to perform the requested action. You are missing the following permission(s): %s",
+              "not.authorized": "You are not authorized to perform the requested action.",
+              "missing.any.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s",
+              "authz.policy.denied": "Unable to perform the requested action. Your organization's security policies have denied access. Policy ID(s): [%s]",
+              "missing.any.division.permissions": "Unable to perform the requested action. You must have at least one of the following permissions assigned: %s in at least one of the following division(s): %s"
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "not.found": "The requested resource was not found."
+            }
+          },
+          "408": {
+            "description": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "client.timeout": "The client did not produce a request within the server timeout limit. This can be caused by a slow network connection and/or large payloads."
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the target resource.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.conflict": "The request conflicts with the current state of the target resource."
+            }
+          },
+          "413": {
+            "description": "The request is over the size limit. Maximum bytes: %s",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "request.entity.too.large": "The request is over the size limit. Maximum bytes: %s"
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "unsupported.media.type": "Unsupported Media Type - Unsupported or incorrect media type, such as an incorrect Content-Type value in the header."
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "too.many.requests.retry.after": "Rate limit exceeded the maximum. Retry the request in [%s] seconds",
+              "too.many.requests": "Rate limit exceeded the maximum [%s] requests within [%s] seconds"
+            }
+          },
+          "500": {
+            "description": "The server encountered an unexpected condition which prevented it from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "internal.server.error": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance).",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "service.unavailable": "Service Unavailable - The server is currently unavailable (because it is overloaded or down for maintenance)."
+            }
+          },
+          "504": {
+            "description": "The request timed out.",
+            "schema": {
+              "$ref": "#/definitions/ErrorBody"
+            },
+            "x-inin-error-codes": {
+              "authentication.request.timeout": "Authentication request timeout.",
+              "request.timeout": "The request timed out."
+            }
+          }
+        },
+        "security": [
+          {
+            "PureCloud OAuth": [
+              "agentic-virtualagents",
+              "agentic-virtualagents:readonly"
+            ]
+          }
+        ],
+        "x-inin-requires-permissions": {
+          "type": "ALL",
+          "permissions": [
+            "agentic:virtualAgentVersionJob:view"
+          ]
+        },
+        "x-purecloud-method-name": "getAgenticVirtualagentVersionJob"
+      }
+    }
+  },
+  "definitions": {
+    "AddressableEntityRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "selfUri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "AgenticVersionAddressableEntity": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "The virtual agent version.",
+          "readOnly": true
+        },
+        "selfUri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "AgenticVirtualAgent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The globally unique identifier for the object.",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string"
+        },
+        "dateCreated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the virtual agent was created. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+          "readOnly": true
+        },
+        "dateModified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the virtual agent was last modified. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+          "readOnly": true
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the virtual agent.",
+          "readOnly": true,
+          "enum": [
+            "Draft",
+            "Published"
+          ]
+        },
+        "latestSavedVersion": {
+          "description": "The latest saved version of the virtual agent.",
+          "readOnly": true,
+          "$ref": "#/definitions/AgenticVersionAddressableEntity"
+        },
+        "latestProductionReadyVersion": {
+          "description": "The latest production ready version of the virtual agent.",
+          "readOnly": true,
+          "$ref": "#/definitions/AgenticVersionAddressableEntity"
+        },
+        "imageUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URI of the image for the virtual agent."
+        },
+        "selfUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URI for this object",
+          "readOnly": true
+        }
+      }
+    },
+    "AgenticVirtualAgentComfortStatementSettings": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "example": true,
+          "description": "Whether comfort statements are enabled during eligible tool calls."
+        }
+      },
+      "description": "Comfort statement settings for tool calls."
+    },
+    "AgenticVirtualAgentEntityListing": {
+      "type": "object",
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AgenticVirtualAgent"
+          }
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "pageNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "total": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "pageCount": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "AgenticVirtualAgentEventSettings": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "discriminator": "type",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Event type discriminator.",
+          "enum": [
+            "Guardrails",
+            "UserExit",
+            "Escalation"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "example": "Thanks for contacting us, have a great day!",
+          "description": "Message the virtual agent should return when this event is handled."
+        }
+      }
+    },
+    "AgenticVirtualAgentGuardrailInstruction": {
+      "type": "object",
+      "required": [
+        "instruction"
+      ],
+      "properties": {
+        "instruction": {
+          "type": "string",
+          "example": "Block any message where the customer proposes, suggests, or implies a different price than what was listed. This includes follow-up bargaining.",
+          "description": "Natural language rule describing user behavior to detect and block."
+        },
+        "enabled": {
+          "type": "boolean",
+          "example": true,
+          "description": "Whether this custom guardrail rule is active."
+        }
+      },
+      "description": "Custom guardrail rule for a virtual agent."
+    },
+    "AgenticVirtualAgentGuardrails": {
+      "type": "object",
+      "properties": {
+        "custom": {
+          "type": "array",
+          "description": "Custom guardrail rules used to detect and block matching user behavior.",
+          "items": {
+            "$ref": "#/definitions/AgenticVirtualAgentGuardrailInstruction"
+          }
+        }
+      },
+      "description": "Guardrail rules for a virtual agent."
+    },
+    "AgenticVirtualAgentJob": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The globally unique identifier for the object.",
+          "readOnly": true
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the job.",
+          "readOnly": true,
+          "enum": [
+            "InProgress",
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "description": "The list of errors in case of job failure.",
+          "readOnly": true,
+          "items": {
+            "$ref": "#/definitions/ErrorBody"
+          }
+        },
+        "selfUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URI for this object",
+          "readOnly": true
+        }
+      }
+    },
+    "AgenticVirtualAgentPropertyDefinition": {
+      "type": "object",
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "transaction_id",
+          "description": "Property name."
+        },
+        "type": {
+          "type": "string",
+          "example": "string",
+          "description": "Property type name. The valid type depends on the containing type and related fields."
+        },
+        "required": {
+          "type": "boolean",
+          "example": true,
+          "description": "Whether this property must be supplied."
+        },
+        "description": {
+          "type": "string",
+          "example": "Unique identifier for the processed payment transaction.",
+          "description": "Additional context that helps the virtual agent understand what this property means."
+        },
+        "items": {
+          "type": "string",
+          "example": "PaymentRecord",
+          "description": "Type of items in this array property. Applies when type is array."
+        },
+        "mapping": {
+          "type": "array",
+          "example": "[\"Order\", 0, \"id\"]",
+          "description": "Path used to extract this output data property from a tool output. Only valid for output data properties. The path starts with a tool output type name, may contain only string property names or integer array indexes, and must resolve to a primitive value.",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "description": "Property definition for an object type."
+    },
+    "AgenticVirtualAgentTool": {
+      "type": "object",
+      "required": [
+        "description",
+        "name",
+        "target",
+        "type"
+      ],
+      "discriminator": "type",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Tool type discriminator.",
+          "enum": [
+            "KnowledgeSetting",
+            "KnowledgeBase",
+            "DataAction",
+            "ExternalA2AServer",
+            "MCP"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "example": "validate_user_login_code",
+          "description": "Name of the tool. Use a clear, specific action name."
+        },
+        "description": {
+          "type": "string",
+          "example": "Sends the user's login credentials to an API endpoint. If the credentials are valid, returns a session token. Otherwise returns an error message.",
+          "description": "Additional information about how this tool works to help the virtual agent decide when and how to use it."
+        },
+        "inputInstructions": {
+          "type": "array",
+          "example": "[\"You MUST obtain only the user's login code before calling this tool.\"]",
+          "description": "Additional instructions specific to using this tool.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outputInstructions": {
+          "type": "array",
+          "description": "Instructions that apply after successful tool execution based on tool output conditions.",
+          "items": {
+            "$ref": "#/definitions/AgenticVirtualAgentToolOutputInstruction"
+          }
+        },
+        "target": {
+          "description": "Resource selected for this tool.",
+          "$ref": "#/definitions/DomainEntityRef"
+        }
+      }
+    },
+    "AgenticVirtualAgentToolOutputInstruction": {
+      "type": "object",
+      "required": [
+        "then",
+        "type"
+      ],
+      "discriminator": "type",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Output instruction type discriminator.",
+          "enum": [
+            "Python",
+            "Structured"
+          ]
+        },
+        "then": {
+          "type": "string",
+          "example": "The user authenticated successfully! You MUST NOT ask the user to provide login details again.",
+          "description": "Instruction to follow when the condition is met."
+        }
+      }
+    },
+    "AgenticVirtualAgentTypeDefinition": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "PaymentRecord",
+          "description": "Type name."
+        },
+        "description": {
+          "type": "string",
+          "example": "Record of a processed payment transaction.",
+          "description": "Additional context that helps the virtual agent understand what this type is used for."
+        },
+        "direction": {
+          "type": "string",
+          "description": "Intended direction of use for this type.",
+          "enum": [
+            "Input",
+            "Output",
+            "AgentInput",
+            "AgentOutput"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "example": "object",
+          "description": "Type value. The applicable fields depend on this value and related fields.",
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean",
+            "null",
+            "object",
+            "array",
+            "DataActionHttpError",
+            "A2AError",
+            "McpError"
+          ]
+        },
+        "userUtteranceSubstring": {
+          "type": "boolean",
+          "example": true,
+          "description": "Whether values of this string type must be copied as a contiguous substring from recent user messages."
+        },
+        "undisclosed": {
+          "type": "boolean",
+          "example": true,
+          "description": "Whether values of this string type are hidden from the virtual agent and represented as opaque identifiers. Only valid when type is string."
+        },
+        "properties": {
+          "type": "array",
+          "description": "Properties of this object type. Applies when type is object.",
+          "items": {
+            "$ref": "#/definitions/AgenticVirtualAgentPropertyDefinition"
+          }
+        },
+        "items": {
+          "type": "string",
+          "example": "PaymentRecord",
+          "description": "Type of items in this array type. Applies when type is array."
+        },
+        "statusCodes": {
+          "type": "array",
+          "example": "[400, 500]",
+          "description": "HTTP 4xx or 5xx status codes this error type can handle. Applies when type is DataActionHttpError.",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "defaultInstruction": {
+          "type": "string",
+          "example": "Tell the customer 'Please contact customer care via email or phone.'",
+          "description": "Default instruction for how the virtual agent should handle this error type when a tool references it without its own error instruction. Applies when type is DataActionHttpError, A2AError or McpError."
+        },
+        "enum": {
+          "type": "array",
+          "description": "Allowed enum values. Applies to enum types.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Type definition used by a virtual agent. The applicable fields depend on the type value and related fields."
+    },
+    "AgenticVirtualAgentVersion": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "The virtual agent version.",
+          "readOnly": true
+        },
+        "selfUri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "virtualAgent": {
+          "description": "The virtual agent this version belongs to.",
+          "readOnly": true,
+          "$ref": "#/definitions/AddressableEntityRef"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the virtual agent version.",
+          "enum": [
+            "Draft",
+            "TestReady",
+            "ProductionReady"
+          ]
+        },
+        "dateCreated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the virtual agent version was created. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+          "readOnly": true
+        },
+        "dateModified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the virtual agent version was last modified. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z",
+          "readOnly": true
+        },
+        "definition": {
+          "description": "The definition of the virtual agent.",
+          "$ref": "#/definitions/AgenticVirtualAgentVersionDefinition"
+        }
+      }
+    },
+    "AgenticVirtualAgentVersionDefinition": {
+      "type": "object",
+      "required": [
+        "instructions",
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "example": "You are a banking assistant for ACME Bank that provides simple banking services over chat or voice.",
+          "description": "A brief description of the virtual agent's high-level capabilities. Specific policies go in the instructions field."
+        },
+        "instructions": {
+          "type": "array",
+          "example": "[\"If a question is ambiguous, ask for clarification.\", \"Always validate users before providing balance data.\"]",
+          "description": "List of instructions, rules, or guidelines the virtual agent must always follow.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guardrails": {
+          "description": "Custom guardrail rules used to detect and block matching user behavior.",
+          "$ref": "#/definitions/AgenticVirtualAgentGuardrails"
+        },
+        "tools": {
+          "type": "array",
+          "description": "Tools available to the virtual agent. Each tool is a single action the virtual agent can take, and the virtual agent can call multiple tools in a single turn before responding to the user.",
+          "items": {
+            "$ref": "#/definitions/AgenticVirtualAgentTool"
+          }
+        },
+        "types": {
+          "type": "array",
+          "description": "Types the virtual agent can use for tool inputs, return types, and errors.",
+          "items": {
+            "$ref": "#/definitions/AgenticVirtualAgentTypeDefinition"
+          }
+        },
+        "events": {
+          "type": "array",
+          "description": "Event settings for the virtual agent. Guardrails events configure generated guardrail behavior.",
+          "items": {
+            "$ref": "#/definitions/AgenticVirtualAgentEventSettings"
+          }
+        },
+        "settings": {
+          "description": "Additional settings for the virtual agent version.",
+          "$ref": "#/definitions/AgenticVirtualAgentVersionSettings"
+        },
+        "model": {
+          "type": "string",
+          "description": "The model powering the virtual agent version. Where a new model version is available, the Preview value can be used to opt into using it for your virtual agent. Note: Preview model versions will over time become the Stable version used.",
+          "enum": [
+            "Stable",
+            "Preview"
+          ]
+        }
+      },
+      "description": "Definition of a virtual agent version."
+    },
+    "AgenticVirtualAgentVersionJob": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The globally unique identifier for the object.",
+          "readOnly": true
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the job.",
+          "readOnly": true,
+          "enum": [
+            "InProgress",
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "description": "The list of errors in case of job failure.",
+          "readOnly": true,
+          "items": {
+            "$ref": "#/definitions/ErrorBody"
+          }
+        },
+        "tokenCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The token count for the version definition at publish time, if available.",
+          "readOnly": true
+        },
+        "virtualAgentVersion": {
+          "description": "The version of the virtual agent.",
+          "readOnly": true,
+          "$ref": "#/definitions/AgenticVirtualAgentVersion"
+        },
+        "selfUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URI for this object",
+          "readOnly": true
+        }
+      }
+    },
+    "AgenticVirtualAgentVersionPublish": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "The status of the virtual agent version to update as part of this publish job.",
+          "enum": [
+            "TestReady",
+            "ProductionReady"
+          ]
+        }
+      }
+    },
+    "AgenticVirtualAgentVersionPublishJob": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The globally unique identifier for the object.",
+          "readOnly": true
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the job.",
+          "readOnly": true,
+          "enum": [
+            "InProgress",
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "description": "The list of errors in case of job failure.",
+          "readOnly": true,
+          "items": {
+            "$ref": "#/definitions/ErrorBody"
+          }
+        },
+        "selfUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URI for this object",
+          "readOnly": true
+        }
+      }
+    },
+    "AgenticVirtualAgentVersionPublishJobRequest": {
+      "type": "object",
+      "required": [
+        "virtualAgentVersion"
+      ],
+      "properties": {
+        "virtualAgentVersion": {
+          "description": "The attributes of the virtual agent version to update as part of this publish job.",
+          "$ref": "#/definitions/AgenticVirtualAgentVersionPublish"
+        }
+      }
+    },
+    "AgenticVirtualAgentVersionSettings": {
+      "type": "object",
+      "properties": {
+        "comfortStatement": {
+          "description": "Comfort statement settings for tool calls.",
+          "$ref": "#/definitions/AgenticVirtualAgentComfortStatementSettings"
+        }
+      },
+      "description": "Runtime behavior settings for a virtual agent."
+    },
+    "CreateAgenticVirtualAgent": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the virtual agent."
+        },
+        "imageUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URI of the image for the virtual agent."
+        }
+      }
+    },
+    "CreateAgenticVirtualAgentVersion": {
+      "type": "object",
+      "required": [
+        "definition"
+      ],
+      "properties": {
+        "definition": {
+          "description": "The definition of the virtual agent.",
+          "$ref": "#/definitions/AgenticVirtualAgentVersionDefinition"
+        }
+      }
+    },
+    "Detail": {
+      "type": "object",
+      "properties": {
+        "errorCode": {
+          "type": "string"
+        },
+        "fieldName": {
+          "type": "string"
+        },
+        "entityId": {
+          "type": "string"
+        },
+        "entityName": {
+          "type": "string"
+        }
+      }
+    },
+    "DomainEntityRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "selfUri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "ErrorBody": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "entityId": {
+          "type": "string"
+        },
+        "entityName": {
+          "type": "string"
+        },
+        "messageWithParams": {
+          "type": "string"
+        },
+        "messageParams": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "contextId": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Detail"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorBody"
+          }
+        },
+        "limit": {
+          "$ref": "#/definitions/Limit"
+        }
+      }
+    },
+    "Limit": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string",
+          "enum": [
+            "agent.assistant",
+            "agentic.intent.classifier",
+            "agentic.virtual.agents",
+            "ai.inference",
+            "analytics.agents",
+            "analytics.alerting",
+            "analytics.data.extraction",
+            "analytics",
+            "analytics.realtime",
+            "analytics.reporting.settings",
+            "anomaly.detection",
+            "architect",
+            "audiohook",
+            "audiohook.monitor",
+            "audit",
+            "auth.api",
+            "authorization",
+            "automation.testing",
+            "bots",
+            "bots.voice",
+            "business.rules",
+            "callback",
+            "case.management",
+            "cobrowse",
+            "content.management",
+            "conversation",
+            "copilot",
+            "dataactions",
+            "datatables",
+            "directory",
+            "dsar",
+            "email",
+            "employee.engagement",
+            "event.orchestration",
+            "external.contacts",
+            "external.events.data.ingestion",
+            "gamification",
+            "gcv",
+            "gdpr",
+            "groups",
+            "guides",
+            "historical.adherence",
+            "infrastructureascode",
+            "integrations",
+            "intent.miner",
+            "internal.messaging",
+            "journey",
+            "knowledge",
+            "language.understanding",
+            "learning",
+            "limit.registry",
+            "marketplace",
+            "mcp.analytics.aggregates",
+            "mcp",
+            "media.communications",
+            "messaging",
+            "micro.frontend",
+            "multi.org",
+            "notifications",
+            "onboarding",
+            "organization.notice",
+            "outbound",
+            "platform.api",
+            "predictive.routing",
+            "presence",
+            "quality",
+            "recording",
+            "response.management",
+            "routing",
+            "scim",
+            "screen.monitoring",
+            "sda",
+            "search",
+            "secondary.automation.testing",
+            "skills",
+            "social.media",
+            "speech.and.text.analytics",
+            "speech.integration",
+            "supportability",
+            "task.management",
+            "telephony.configuration",
+            "usage",
+            "users",
+            "users.rules",
+            "video",
+            "voice.transcription",
+            "web.deployments",
+            "web.messaging",
+            "webchat",
+            "webhooks",
+            "workforce.management.adherence",
+            "workforce.management.agent.availability",
+            "workforce.management.forecast",
+            "workforce.management",
+            "workforce.management.scheduling.preferences",
+            "workforce.management.self.schedule",
+            "workforce.management.shift.trading",
+            "system"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "UpdateAgenticVirtualAgent": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the virtual agent."
+        },
+        "imageUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URI of the image for the virtual agent."
+        }
+      }
+    },
+    "UpdateAgenticVirtualAgentVersion": {
+      "type": "object",
+      "required": [
+        "definition"
+      ],
+      "properties": {
+        "definition": {
+          "description": "The definition of the virtual agent.",
+          "$ref": "#/definitions/AgenticVirtualAgentVersionDefinition"
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "PureCloud API Documentation",
+    "url": "https://developer.genesys.cloud/"
+  }
+}
