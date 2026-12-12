@@ -1,0 +1,42 @@
+{
+  "name": "@mazzitx-ops/genesys-cloud",
+  "version": "0.1.0",
+  "description": "Typed TypeScript/Node client library for all 87 Genesys Cloud Public API v2 domains with OAuth 2.0 support",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./core": {
+      "types": "./dist/src/core/index.d.ts",
+      "import": "./dist/src/core/index.js"
+    },
+    "./schemas": {
+      "types": "./dist/src/generated/schemas.d.ts",
+      "import": "./dist/src/generated/schemas.js"
+    },
+    "./domains/*": {
+      "types": "./dist/src/generated/domains/*.d.ts",
+      "import": "./dist/src/generated/domains/*.js"
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "ingest": "python3 scripts/ingest.py",
+    "generate": "node scripts/generate-ts.mjs",
+    "sync": "npm run ingest && npm run generate && npm run typecheck",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "example:web": "npm run build && node dist/examples/web-app-oauth/server.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

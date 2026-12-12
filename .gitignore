@@ -5,3 +5,7 @@ __pycache__/
 venv/
 *.tmp
 raw/
+node_modules/
+dist/
+.env
+.env.local
