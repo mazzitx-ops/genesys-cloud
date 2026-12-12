@@ -10,6 +10,7 @@ import {
   StaticTokenProvider,
   UserOAuthTokenProvider,
   buildAuthorizationUrl,
+  clearPKCESession,
   collectAll,
   downloadSignedUrl,
   exchangeAuthorizationCode,
@@ -17,8 +18,10 @@ import {
   generateState,
   getRequiredPermissionsForDomains,
   getRequiredScopesForDomains,
+  getStoredPKCETokens,
   isFailedJobState,
   isTerminalJobState,
+  loginPKCEGrant,
   paginateByAfter,
   paginateByCursor,
   paginateByNextUri,
@@ -196,6 +199,82 @@ describe("oauth", () => {
     provider.invalidate();
     assert.equal(await provider.getAccessToken(), "cc-2");
     assert.equal(calls, 2);
+  });
+
+  it("completes browser loginPKCEGrant redirect, callback exchange, and session caching", async () => {
+    const store = new Map<string, string>();
+    const memoryStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        store.set(k, v);
+      },
+      removeItem: (k: string) => {
+        store.delete(k);
+      },
+    };
+
+    let redirectedTo = "";
+    const first = await loginPKCEGrant({
+      region: "us-east-1",
+      clientId: "spa-client-id",
+      redirectUri: "http://localhost:5173/",
+      scopes: ["users:readonly", "analytics:readonly"],
+      storage: memoryStorage,
+      currentUrl: "http://localhost:5173/",
+      redirect: (url) => {
+        redirectedTo = url;
+      },
+    });
+
+    assert.equal(first, null);
+    const redirectUrl = new URL(redirectedTo);
+    assert.equal(redirectUrl.origin, "https://login.mypurecloud.com");
+    assert.equal(redirectUrl.searchParams.get("client_id"), "spa-client-id");
+    assert.equal(redirectUrl.searchParams.get("code_challenge_method"), "S256");
+    const state = redirectUrl.searchParams.get("state")!;
+    assert.ok(state.length >= 24);
+
+    let cleanedUrl = "";
+    let exchangedBody = "";
+    const tokens = await loginPKCEGrant({
+      region: "us-east-1",
+      clientId: "spa-client-id",
+      redirectUri: "http://localhost:5173/",
+      storage: memoryStorage,
+      currentUrl: `http://localhost:5173/?code=pkce-code-123&state=${encodeURIComponent(state)}`,
+      replaceUrl: (url) => {
+        cleanedUrl = url;
+      },
+      fetch: async (_input, init) => {
+        exchangedBody = String(init?.body ?? "");
+        return jsonResponse({
+          access_token: "spa-access-tok",
+          token_type: "bearer",
+          expires_in: 3600,
+        });
+      },
+    });
+
+    assert.equal(tokens?.accessToken, "spa-access-tok");
+    assert.equal(cleanedUrl, "http://localhost:5173/");
+    const form = new URLSearchParams(exchangedBody);
+    assert.equal(form.get("client_id"), "spa-client-id");
+    assert.equal(form.get("code"), "pkce-code-123");
+    assert.ok((form.get("code_verifier") ?? "").length >= 32);
+
+    // Subsequent call returns cached session without redirecting.
+    const cached = await loginPKCEGrant({
+      region: "us-east-1",
+      clientId: "spa-client-id",
+      redirectUri: "http://localhost:5173/",
+      storage: memoryStorage,
+      currentUrl: "http://localhost:5173/",
+    });
+    assert.equal(cached?.accessToken, "spa-access-tok");
+    assert.equal(getStoredPKCETokens({ storage: memoryStorage })?.accessToken, "spa-access-tok");
+
+    clearPKCESession({ storage: memoryStorage });
+    assert.equal(getStoredPKCETokens({ storage: memoryStorage }), null);
   });
 });
 
