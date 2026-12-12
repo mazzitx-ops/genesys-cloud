@@ -402,7 +402,7 @@ def ingest(spec: dict[str, Any], provenance: dict[str, Any], output_dir: Path) -
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    repo_root = Path(__file__).resolve().parents[2]
+    swagger_dir = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(
         description="Ingest Genesys Cloud Public API v2 Swagger definitions into per-category specs and indexes."
     )
@@ -414,8 +414,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=repo_root / "gc-swagger",
-        help="Output directory for ingested specs and indexes (default: ../gc-swagger)",
+        default=swagger_dir,
+        help="Output directory for ingested specs and indexes (default: gc-swagger/)",
     )
     parser.add_argument(
         "--timeout",

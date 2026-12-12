@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
  * Generate a strictly-typed TypeScript client library for ALL 87 Genesys Cloud
- * Public API v2 domains from the ingested Swagger 2.0 definitions in `../gc-swagger/`.
+ * Public API v2 domains from the ingested Swagger 2.0 definitions in `gc-swagger/`.
  *
- * Outputs:
- *   src/generated/schemas.ts         All 5,130+ referenced Swagger schema interfaces
- *   src/generated/domains/<slug>.ts  One typed API class per category (87 domains)
- *   src/generated/domains/index.ts   Barrel exporting all 87 domain classes & param types
- *   src/generated/client.ts          Unified lazy-instantiated GenesysCloudClient
- *   src/generated/access.ts          OAuth scope & permission helpers per domain
- *   src/generated/index.ts           Top-level generated barrel
+ * Outputs (in `ts-webapp/src/generated/`):
+ *   schemas.ts         All 5,130+ referenced Swagger schema interfaces
+ *   domains/<slug>.ts  One typed API class per category (87 domains)
+ *   domains/index.ts   Barrel exporting all 87 domain classes & param types
+ *   client.ts          Unified lazy-instantiated GenesysCloudClient
+ *   access.ts          OAuth scope & permission helpers per domain
+ *   index.ts           Top-level generated barrel
  */
 
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -17,9 +17,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, "..");
-const API_DIR = path.resolve(REPO_ROOT, "..", "gc-swagger");
-const OUT_DIR = path.join(REPO_ROOT, "src", "generated");
+const API_DIR = path.resolve(__dirname, "..");
+const REPO_ROOT = path.resolve(API_DIR, "..");
+const OUT_DIR = path.join(REPO_ROOT, "ts-webapp", "src", "generated");
 const DOMAINS_OUT_DIR = path.join(OUT_DIR, "domains");
 
 const HTTP_METHODS = ["get", "post", "put", "patch", "delete", "head", "options"];

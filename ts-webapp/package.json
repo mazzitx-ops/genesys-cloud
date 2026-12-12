@@ -27,8 +27,8 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "ingest": "python3 scripts/ingest.py",
-    "generate": "node scripts/generate-ts.mjs",
+    "ingest": "python3 ../gc-swagger/scripts/ingest.py",
+    "generate": "node ../gc-swagger/scripts/generate-ts.mjs",
     "sync": "npm run ingest && npm run generate && npm run typecheck",
     "typecheck": "tsc --noEmit",
     "build": "tsc",

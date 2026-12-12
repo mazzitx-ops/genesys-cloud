@@ -26,11 +26,11 @@ genesys-cloud/
 │   ├── index.json                   # Master catalog of all 87 categories, counts, scopes, permissions
 │   ├── endpoints.json               # Flat index of all 3,369 unique operations + API Explorer URLs
 │   ├── schemas.json                 # Cross-reference mapping all 5,287 definitions to category files
-│   └── categories/<slug>.json       # 87 self-contained Swagger 2.0 specs (transitive schema closure)
+│   ├── categories/<slug>.json       # 87 self-contained Swagger 2.0 specs (transitive schema closure)
+│   └── scripts/
+│       ├── ingest.py                # Zero-dependency Python 3 script to sync gc-swagger/ from Genesys Cloud
+│       └── generate-ts.mjs          # Zero-dependency Node script generating ts-webapp/src/generated/
 └── ts-webapp/
-    ├── scripts/
-    │   ├── ingest.py                # Zero-dependency Python 3 script to sync ../gc-swagger/ from Genesys Cloud
-    │   └── generate-ts.mjs          # Zero-dependency Node script generating src/generated/ from ../gc-swagger/
     ├── src/
     │   ├── index.ts                 # Package entry point
     │   ├── core/
