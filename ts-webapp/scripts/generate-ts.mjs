@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generate a strictly-typed TypeScript client library for ALL 87 Genesys Cloud
- * Public API v2 domains from the ingested Swagger 2.0 definitions in `api/v2/`.
+ * Public API v2 domains from the ingested Swagger 2.0 definitions in `../gc-swagger/`.
  *
  * Outputs:
  *   src/generated/schemas.ts         All 5,130+ referenced Swagger schema interfaces
@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
-const API_DIR = path.join(REPO_ROOT, "api", "v2");
+const API_DIR = path.resolve(REPO_ROOT, "..", "gc-swagger");
 const OUT_DIR = path.join(REPO_ROOT, "src", "generated");
 const DOMAINS_OUT_DIR = path.join(OUT_DIR, "domains");
 
@@ -180,7 +180,7 @@ function generateSchemasFile(allDefinitions) {
   const lines = [
     "/* eslint-disable */",
     "// AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.",
-    "// Generated from api/v2/categories/*.json via `npm run generate`.",
+    "// Generated from gc-swagger/categories/*.json via `npm run generate`.",
     "",
   ];
 
@@ -232,7 +232,7 @@ function generateDomainFile(categoryMeta, spec) {
     "/* eslint-disable */",
     "// AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.",
     `// Domain: ${categoryMeta.name} (${categoryMeta.slug})`,
-    "// Generated from api/v2/categories/*.json via `npm run generate`.",
+    "// Generated from gc-swagger/categories/*.json via `npm run generate`.",
     "",
     'import type { CollectionFormat, GenesysHttpClient, QueryParamValue, RequestOptions } from "../../core/client.js";',
     'import type * as Schemas from "../schemas.js";',

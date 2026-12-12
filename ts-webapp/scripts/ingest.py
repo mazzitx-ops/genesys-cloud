@@ -4,11 +4,11 @@
 Fetches the official Genesys Cloud Public API v2 Swagger 2.0 specification
 (https://api.mypurecloud.com/api/v2/docs/swagger) and produces:
 
-  api/v2/metadata.json           Spec provenance, Swagger metadata, and summary stats
-  api/v2/index.json              Master category catalog (one entry per API tag)
-  api/v2/endpoints.json          Flat catalog of all unique API operations
-  api/v2/schemas.json            Schema-to-category cross-reference index
-  api/v2/categories/<slug>.json  Self-contained Swagger 2.0 spec per API category
+  gc-swagger/metadata.json           Spec provenance, Swagger metadata, and summary stats
+  gc-swagger/index.json              Master category catalog (one entry per API tag)
+  gc-swagger/endpoints.json          Flat catalog of all unique API operations
+  gc-swagger/schemas.json            Schema-to-category cross-reference index
+  gc-swagger/categories/<slug>.json  Self-contained Swagger 2.0 spec per API category
 
 Uses only the Python 3 standard library for zero-dependency reproducibility.
 """
@@ -402,7 +402,7 @@ def ingest(spec: dict[str, Any], provenance: dict[str, Any], output_dir: Path) -
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    repo_root = Path(__file__).resolve().parent.parent
+    repo_root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(
         description="Ingest Genesys Cloud Public API v2 Swagger definitions into per-category specs and indexes."
     )
@@ -414,8 +414,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=repo_root / "api" / "v2",
-        help="Output directory for ingested specs and indexes (default: api/v2)",
+        default=repo_root / "gc-swagger",
+        help="Output directory for ingested specs and indexes (default: ../gc-swagger)",
     )
     parser.add_argument(
         "--timeout",

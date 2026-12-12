@@ -15,40 +15,41 @@ Structured ingestion of the official **Genesys Cloud Platform API v2** (Swagger 
 | OAuth Scopes | 133 |
 | Required Permissions | 1,531 |
 
-See `api/v2/metadata.json` for full provenance (resolved URL, ETag, SHA-256 checksum, security definitions, and unused declared tags).
+See `../gc-swagger/metadata.json` for full provenance (resolved URL, ETag, SHA-256 checksum, security definitions, and unused declared tags).
 
 ## Repository Layout
 
 ```text
-.
-├── api/v2/
+genesys-cloud/
+├── gc-swagger/
 │   ├── metadata.json                # Source provenance, Swagger top-level metadata, and stats
 │   ├── index.json                   # Master catalog of all 87 categories, counts, scopes, permissions
 │   ├── endpoints.json               # Flat index of all 3,369 unique operations + API Explorer URLs
 │   ├── schemas.json                 # Cross-reference mapping all 5,287 definitions to category files
 │   └── categories/<slug>.json       # 87 self-contained Swagger 2.0 specs (transitive schema closure)
-├── scripts/
-│   ├── ingest.py                    # Zero-dependency Python 3 script to sync api/v2/ from Genesys Cloud
-│   └── generate-ts.mjs              # Zero-dependency Node script generating src/generated/ from api/v2/
-├── src/
-│   ├── index.ts                     # Package entry point
-│   ├── core/
-│   │   ├── regions.ts               # Multi-region login/api URL registry & resolver
-│   │   ├── oauth.ts                 # OAuth 2.0 Authorization Code + PKCE, refresh rotation, Client Credentials
-│   │   ├── client.ts                # Resilient fetch client (401 retry, 429 Retry-After, 5xx backoff)
-│   │   ├── pagination.ts            # Async iterators for pageNumber, cursor, after, and nextUri
-│   │   ├── jobs.ts                  # Async /jobs poller + pre-signed S3 download helper
-│   │   └── errors.ts                # GenesysApiError (with inin-correlation-id) & GenesysOAuthError
-│   └── generated/
-│       ├── schemas.ts               # All 5,130 referenced Swagger schema interfaces
-│       ├── client.ts                # Unified lazy-instantiated GenesysCloudClient (all 87 domains)
-│       ├── access.ts                # Least-privilege OAuth scope & permission lookup per domain
-│       └── domains/<slug>.ts        # 87 standalone, tree-shakeable typed API domain classes
-├── examples/
-│   └── web-app-oauth/
-│       └── server.ts                # Runnable Node/TS OAuth 2.0 + PKCE web app example
-└── test/
-    └── library.test.ts              # Unit tests using Node's built-in test runner
+└── ts-webapp/
+    ├── scripts/
+    │   ├── ingest.py                # Zero-dependency Python 3 script to sync ../gc-swagger/ from Genesys Cloud
+    │   └── generate-ts.mjs          # Zero-dependency Node script generating src/generated/ from ../gc-swagger/
+    ├── src/
+    │   ├── index.ts                 # Package entry point
+    │   ├── core/
+    │   │   ├── regions.ts           # Multi-region login/api URL registry & resolver
+    │   │   ├── oauth.ts             # OAuth 2.0 Authorization Code + PKCE, refresh rotation, Client Credentials
+    │   │   ├── client.ts            # Resilient fetch client (401 retry, 429 Retry-After, 5xx backoff)
+    │   │   ├── pagination.ts        # Async iterators for pageNumber, cursor, after, and nextUri
+    │   │   ├── jobs.ts              # Async /jobs poller + pre-signed S3 download helper
+    │   │   └── errors.ts            # GenesysApiError (with inin-correlation-id) & GenesysOAuthError
+    │   └── generated/
+    │       ├── schemas.ts           # All 5,130 referenced Swagger schema interfaces
+    │       ├── client.ts            # Unified lazy-instantiated GenesysCloudClient (all 87 domains)
+    │       ├── access.ts            # Least-privilege OAuth scope & permission lookup per domain
+    │       └── domains/<slug>.ts    # 87 standalone, tree-shakeable typed API domain classes
+    ├── examples/
+    │   └── web-app-oauth/
+    │       └── server.ts            # Runnable Node/TS OAuth 2.0 + PKCE web app example
+    └── test/
+        └── library.test.ts          # Unit tests using Node's built-in test runner
 ```
 
 ## Quick Start (TypeScript / Node 20+)
@@ -170,7 +171,7 @@ node --env-file=.env dist/examples/web-app-oauth/server.js
 ## Syncing Upstream Definitions & Regenerating TypeScript
 
 ```bash
-# Re-fetch latest Swagger 2.0 spec from Genesys Cloud into api/v2/
+# Re-fetch latest Swagger 2.0 spec from Genesys Cloud into ../gc-swagger/
 npm run ingest
 
 # Regenerate all 87 TypeScript domains + 5,130 schemas in src/generated/
@@ -185,17 +186,17 @@ npm run sync
 List all categories sorted by operation count:
 
 ```bash
-jq -r '.categories | sort_by(-.operationCount)[] | "\(.operationCount)\t\(.slug)\t\(.name)"' api/v2/index.json | head -n 20
+jq -r '.categories | sort_by(-.operationCount)[] | "\(.operationCount)\t\(.slug)\t\(.name)"' ../gc-swagger/index.json | head -n 20
 ```
 
 Find endpoints matching a path pattern and show required permissions & OAuth scopes:
 
 ```bash
-jq '.endpoints[] | select(.path | test("/users/\\{userId\\}/queues")) | {method, path, operationId, oauthScopes, permissions, apiExplorerUrl}' api/v2/endpoints.json
+jq '.endpoints[] | select(.path | test("/users/\\{userId\\}/queues")) | {method, path, operationId, oauthScopes, permissions, apiExplorerUrl}' ../gc-swagger/endpoints.json
 ```
 
 Look up which category specs define a given schema:
 
 ```bash
-jq '.schemas["Conversation"]' api/v2/schemas.json
+jq '.schemas["Conversation"]' ../gc-swagger/schemas.json
 ```

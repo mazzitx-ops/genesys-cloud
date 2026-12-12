@@ -1,6 +1,6 @@
 /* eslint-disable */
 // AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.
-// Generated from api/v2/categories/*.json via `npm run generate`.
+// Generated from gc-swagger/categories/*.json via `npm run generate`.
 
 export interface ADFS {
   certificate?: string;
